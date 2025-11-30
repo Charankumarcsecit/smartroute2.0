@@ -86,57 +86,147 @@ export const emergencyNumbers = [
 
 // Essential service types
 export const serviceTypes = [
-  { id: "petrol", name: "Petrol Pumps", icon: "Fuel" },
-  { id: "hospital", name: "Hospitals", icon: "Hospital" },
-  { id: "toll", name: "Toll Plazas", icon: "Landmark" },
-  { id: "ev", name: "EV Charging", icon: "Zap" },
-  { id: "dhaba", name: "Dhabas", icon: "UtensilsCrossed" },
-  { id: "rest", name: "Rest Stops", icon: "Coffee" },
+  // Transportation Points
+  { id: "airport", name: "Airports", icon: "Plane", category: "transportation" },
+  { id: "railway", name: "Railway Stations", icon: "Train", category: "transportation" },
+  { id: "busstand", name: "Bus Stands", icon: "Bus", category: "transportation" },
+  { id: "taxi", name: "Taxi Services", icon: "Car", category: "transportation" },
+  
+  // Accommodation
+  { id: "hotel", name: "Hotels", icon: "Hotel", category: "accommodation" },
+  { id: "hostel", name: "Hostels", icon: "Home", category: "accommodation" },
+  { id: "homestay", name: "Homestays", icon: "Home", category: "accommodation" },
+  { id: "resort", name: "Resorts", icon: "Building", category: "accommodation" },
+  
+  // Food & Dining
+  { id: "restaurant", name: "Restaurants", icon: "UtensilsCrossed", category: "food" },
+  { id: "cafe", name: "Cafés", icon: "Coffee", category: "food" },
+  { id: "streetfood", name: "Street Food", icon: "UtensilsCrossed", category: "food" },
+  
+  // Emergency Services
+  { id: "hospital", name: "Hospitals", icon: "Hospital", category: "emergency" },
+  { id: "clinic", name: "Clinics", icon: "Hospital", category: "emergency" },
+  { id: "police", name: "Police Stations", icon: "Building", category: "emergency" },
+  { id: "pharmacy", name: "Pharmacies", icon: "Hospital", category: "emergency" },
+  
+  // Finance & Money Access
+  { id: "atm", name: "ATMs", icon: "CreditCard", category: "finance" },
+  { id: "bank", name: "Banks", icon: "Banknote", category: "finance" },
+  { id: "exchange", name: "Currency Exchange", icon: "DollarSign", category: "finance" },
+  
+  // Shopping & Daily Needs
+  { id: "supermarket", name: "Supermarkets", icon: "ShoppingCart", category: "shopping" },
+  { id: "localstore", name: "Local Stores", icon: "Store", category: "shopping" },
+  { id: "mall", name: "Shopping Malls", icon: "Building2", category: "shopping" },
+  
+  // Tourist Attractions
+  { id: "monument", name: "Monuments", icon: "Landmark", category: "tourist" },
+  { id: "museum", name: "Museums", icon: "Camera", category: "tourist" },
+  { id: "park", name: "Parks", icon: "Trees", category: "tourist" },
+  { id: "adventure", name: "Adventure Spots", icon: "Mountain", category: "tourist" },
+  
+  // Fuel (keeping for compatibility)
+  { id: "petrol", name: "Petrol Pumps", icon: "Fuel", category: "fuel" },
+  { id: "ev", name: "EV Charging", icon: "Zap", category: "fuel" },
 ];
 
-// Mock essential services data for major routes
+// Mock essential services data for major Indian cities with comprehensive categories
 export const mockEssentialServices = [
-  // Delhi to Mumbai route essentials
-  { name: "Indian Oil - Delhi Ring Road", type: "petrol", lat: 28.5721, lng: 77.1850, address: "Ring Road, New Delhi", phone: "+91 11 2614 5555", rating: 4.2, city: "New Delhi", state: "Delhi" },
-  { name: "AIIMS Hospital", type: "hospital", lat: 28.5672, lng: 77.2100, address: "Ansari Nagar, New Delhi", phone: "+91 11 2658 8500", rating: 4.8, city: "New Delhi", state: "Delhi" },
-  { name: "Gurugram Toll Plaza", type: "toll", lat: 28.4595, lng: 77.0266, address: "NH-48, Gurugram", phone: "+91 124 425 0000", rating: 3.9, city: "Gurugram", state: "Haryana" },
-  { name: "Tata Power EV Station", type: "ev", lat: 28.4089, lng: 77.3178, address: "Sector 21, Faridabad", phone: "+91 129 428 5000", rating: 4.5, city: "Faridabad", state: "Haryana" },
-  { name: "Murthal Sukhdev Dhaba", type: "dhaba", lat: 29.0271, lng: 77.0572, address: "GT Road, Murthal", phone: "+91 130 295 7777", rating: 4.6, city: "Murthal", state: "Haryana" },
-  { name: "Highway Rest Area Jaipur", type: "rest", lat: 26.9124, lng: 75.7873, address: "NH-48, Jaipur Bypass", phone: "+91 141 270 0000", rating: 4.0, city: "Jaipur", state: "Rajasthan" },
+  // DELHI - Transportation Points
+  { name: "Indira Gandhi International Airport", type: "airport", lat: 28.5562, lng: 77.1000, address: "New Delhi, Terminal 3", phone: "+91 11 2437 6000", rating: 4.5, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "New Delhi Railway Station", type: "railway", lat: 28.6430, lng: 77.2197, address: "Paharganj, New Delhi", phone: "+91 139", rating: 4.2, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "Kashmere Gate ISBT", type: "busstand", lat: 28.6692, lng: 77.2281, address: "Kashmere Gate, Delhi", phone: "+91 11 2396 0290", rating: 4.0, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "Uber Taxi Stand - Connaught Place", type: "taxi", lat: 28.6315, lng: 77.2167, address: "Connaught Place, Delhi", phone: "+91 11 2334 4567", rating: 4.3, city: "New Delhi", state: "Delhi", isOpen: true },
   
-  // More services along major highways
-  { name: "HP Petrol Pump - Ahmedabad", type: "petrol", lat: 23.0225, lng: 72.5714, address: "SG Highway, Ahmedabad", phone: "+91 79 2685 5555", rating: 4.1, city: "Ahmedabad", state: "Gujarat" },
-  { name: "Apollo Hospital Ahmedabad", type: "hospital", lat: 23.0469, lng: 72.5308, address: "Ashram Road, Ahmedabad", phone: "+91 79 6670 1800", rating: 4.7, city: "Ahmedabad", state: "Gujarat" },
-  { name: "Vadodara Toll Plaza", type: "toll", lat: 22.3072, lng: 73.1812, address: "NH-48, Vadodara", phone: "+91 265 235 0000", rating: 3.8, city: "Vadodara", state: "Gujarat" },
-  { name: "EESL EV Charging Surat", type: "ev", lat: 21.1702, lng: 72.8311, address: "Ring Road, Surat", phone: "+91 261 234 5678", rating: 4.3, city: "Surat", state: "Gujarat" },
-  { name: "Highway Dhaba Vadodara", type: "dhaba", lat: 22.2728, lng: 73.2176, address: "NH-48, Near Vadodara", phone: "+91 265 234 5678", rating: 4.4, city: "Vadodara", state: "Gujarat" },
+  // DELHI - Accommodation
+  { name: "The Taj Mahal Hotel", type: "hotel", lat: 28.6127, lng: 77.2197, address: "Mansingh Road, New Delhi", phone: "+91 11 6656 6162", rating: 4.8, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "Zostel Delhi", type: "hostel", lat: 28.6458, lng: 77.2167, address: "Arakashan Road, Paharganj", phone: "+91 11 4560 1234", rating: 4.4, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "Delhi Homestay Experience", type: "homestay", lat: 28.5355, lng: 77.2502, address: "Defence Colony, Delhi", phone: "+91 98100 12345", rating: 4.6, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "The Leela Palace", type: "resort", lat: 28.5920, lng: 77.1913, address: "Chanakyapuri, New Delhi", phone: "+91 11 3933 1234", rating: 4.9, city: "New Delhi", state: "Delhi", isOpen: true },
   
-  // Mumbai region
-  { name: "Bharat Petroleum - Mumbai", type: "petrol", lat: 19.0760, lng: 72.8777, address: "Western Express Highway, Mumbai", phone: "+91 22 2496 5555", rating: 4.3, city: "Mumbai", state: "Maharashtra" },
-  { name: "Lilavati Hospital", type: "hospital", lat: 19.0509, lng: 72.8296, address: "Bandra West, Mumbai", phone: "+91 22 2675 1000", rating: 4.9, city: "Mumbai", state: "Maharashtra" },
-  { name: "Dahisar Toll Plaza", type: "toll", lat: 19.2543, lng: 72.8642, address: "Western Express Highway, Mumbai", phone: "+91 22 2896 0000", rating: 3.7, city: "Mumbai", state: "Maharashtra" },
-  { name: "Ather Grid Bandra", type: "ev", lat: 19.0596, lng: 72.8295, address: "Bandra Kurla Complex, Mumbai", phone: "+91 22 6262 0000", rating: 4.6, city: "Mumbai", state: "Maharashtra" },
+  // DELHI - Food & Dining
+  { name: "Karim's Restaurant", type: "restaurant", lat: 28.6505, lng: 77.2303, address: "Jama Masjid, Old Delhi", phone: "+91 11 2326 4981", rating: 4.7, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "Indian Coffee House", type: "cafe", lat: 28.6289, lng: 77.2065, address: "Baba Kharak Singh Marg, CP", phone: "+91 11 2336 7812", rating: 4.3, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "Paranthe Wali Gali", type: "streetfood", lat: 28.6506, lng: 77.2303, address: "Chandni Chowk, Old Delhi", phone: "+91 98101 23456", rating: 4.8, city: "New Delhi", state: "Delhi", isOpen: true },
   
-  // Bangalore region
-  { name: "Indian Oil - Bangalore", type: "petrol", lat: 12.9716, lng: 77.5946, address: "MG Road, Bangalore", phone: "+91 80 2558 5555", rating: 4.2, city: "Bangalore", state: "Karnataka" },
-  { name: "Manipal Hospital", type: "hospital", lat: 12.9636, lng: 77.5959, address: "HAL Airport Road, Bangalore", phone: "+91 80 2502 4444", rating: 4.8, city: "Bangalore", state: "Karnataka" },
-  { name: "Electronic City Toll", type: "toll", lat: 12.8458, lng: 77.6619, address: "NICE Road, Bangalore", phone: "+91 80 2852 0000", rating: 4.0, city: "Bangalore", state: "Karnataka" },
-  { name: "Bounce Infinity Station", type: "ev", lat: 12.9279, lng: 77.6271, address: "Koramangala, Bangalore", phone: "+91 80 4648 0000", rating: 4.4, city: "Bangalore", state: "Karnataka" },
+  // DELHI - Emergency Services
+  { name: "AIIMS Hospital", type: "hospital", lat: 28.5672, lng: 77.2100, address: "Ansari Nagar, New Delhi", phone: "+91 11 2658 8500", rating: 4.9, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "Max Healthcare Clinic", type: "clinic", lat: 28.5494, lng: 77.2001, address: "Saket, New Delhi", phone: "+91 11 2651 5050", rating: 4.5, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "Connaught Place Police Station", type: "police", lat: 28.6315, lng: 77.2195, address: "Connaught Place, Delhi", phone: "+91 11 2336 2222", rating: 4.0, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "Apollo Pharmacy", type: "pharmacy", lat: 28.6139, lng: 77.2090, address: "Rajiv Chowk, CP", phone: "+91 11 2341 5678", rating: 4.4, city: "New Delhi", state: "Delhi", isOpen: true },
   
-  // Chennai region  
-  { name: "Shell Petrol Pump Chennai", type: "petrol", lat: 13.0827, lng: 80.2707, address: "Anna Salai, Chennai", phone: "+91 44 2852 5555", rating: 4.4, city: "Chennai", state: "Tamil Nadu" },
-  { name: "Apollo Hospital Chennai", type: "hospital", lat: 13.0631, lng: 80.2340, address: "Greams Road, Chennai", phone: "+91 44 2829 3333", rating: 4.9, city: "Chennai", state: "Tamil Nadu" },
-  { name: "Vandalur Toll Plaza", type: "toll", lat: 12.8871, lng: 80.0817, address: "NH-45, Vandalur", phone: "+91 44 2275 0000", rating: 3.6, city: "Chennai", state: "Tamil Nadu" },
+  // DELHI - Finance & Money Access
+  { name: "HDFC ATM Connaught Place", type: "atm", lat: 28.6304, lng: 77.2177, address: "Connaught Place, Delhi", phone: "+91 11 2336 1234", rating: 4.2, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "State Bank of India", type: "bank", lat: 28.6289, lng: 77.2065, address: "Parliament Street, Delhi", phone: "+91 11 2336 5432", rating: 4.3, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "Thomas Cook Currency Exchange", type: "exchange", lat: 28.6328, lng: 77.2197, address: "Connaught Place, Delhi", phone: "+91 11 4151 5678", rating: 4.5, city: "New Delhi", state: "Delhi", isOpen: true },
   
-  // Hyderabad region
-  { name: "Reliance Petrol Hyderabad", type: "petrol", lat: 17.3850, lng: 78.4867, address: "HITEC City, Hyderabad", phone: "+91 40 2356 5555", rating: 4.1, city: "Hyderabad", state: "Telangana" },
-  { name: "KIMS Hospital", type: "hospital", lat: 17.4156, lng: 78.4347, address: "Secunderabad, Hyderabad", phone: "+91 40 4488 5000", rating: 4.7, city: "Hyderabad", state: "Telangana" },
-  { name: "ORR Toll Plaza", type: "toll", lat: 17.4239, lng: 78.3294, address: "Outer Ring Road, Hyderabad", phone: "+91 40 2378 0000", rating: 4.1, city: "Hyderabad", state: "Telangana" },
+  // DELHI - Shopping & Daily Needs
+  { name: "Big Bazaar Rajouri Garden", type: "supermarket", lat: 28.6419, lng: 77.1212, address: "Rajouri Garden, Delhi", phone: "+91 11 4560 7890", rating: 4.1, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "Khan Market Stores", type: "localstore", lat: 28.6013, lng: 77.2264, address: "Khan Market, Delhi", phone: "+91 98100 98765", rating: 4.4, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "Select Citywalk Mall", type: "mall", lat: 28.5494, lng: 77.2215, address: "Saket, New Delhi", phone: "+91 11 4279 5000", rating: 4.6, city: "New Delhi", state: "Delhi", isOpen: true },
   
-  // Kolkata region
-  { name: "BPCL Kolkata", type: "petrol", lat: 22.5726, lng: 88.3639, address: "Park Street, Kolkata", phone: "+91 33 2229 5555", rating: 4.0, city: "Kolkata", state: "West Bengal" },
-  { name: "AMRI Hospital Kolkata", type: "hospital", lat: 22.5284, lng: 88.3624, address: "Dhakuria, Kolkata", phone: "+91 33 6606 3800", rating: 4.6, city: "Kolkata", state: "West Bengal" },
-  { name: "Dankuni Toll Plaza", type: "toll", lat: 22.6867, lng: 88.2898, address: "NH-19, Dankuni", phone: "+91 33 2654 0000", rating: 3.5, city: "Kolkata", state: "West Bengal" },
+  // DELHI - Tourist Attractions
+  { name: "India Gate", type: "monument", lat: 28.6129, lng: 77.2295, address: "Rajpath, New Delhi", phone: "+91 11 2336 5358", rating: 4.8, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "National Museum", type: "museum", lat: 28.6115, lng: 77.2196, address: "Janpath, New Delhi", phone: "+91 11 2301 9272", rating: 4.5, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "Lodhi Garden", type: "park", lat: 28.5933, lng: 77.2197, address: "Lodhi Road, New Delhi", phone: "+91 11 2436 5358", rating: 4.7, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "Adventure Island", type: "adventure", lat: 28.6707, lng: 77.1463, address: "Rohini, Delhi", phone: "+91 11 2757 1111", rating: 4.3, city: "New Delhi", state: "Delhi", isOpen: true },
+  
+  // MUMBAI - Transportation Points
+  { name: "Chhatrapati Shivaji International Airport", type: "airport", lat: 19.0896, lng: 72.8656, address: "Andheri East, Mumbai", phone: "+91 22 6685 1010", rating: 4.6, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  { name: "Chhatrapati Shivaji Terminus", type: "railway", lat: 18.9398, lng: 72.8355, address: "Fort, Mumbai", phone: "+91 139", rating: 4.7, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  { name: "Dadar Bus Depot", type: "busstand", lat: 19.0176, lng: 72.8472, address: "Dadar East, Mumbai", phone: "+91 22 2413 6835", rating: 4.1, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  { name: "Ola Taxi Stand - Bandra", type: "taxi", lat: 19.0596, lng: 72.8295, address: "Bandra West, Mumbai", phone: "+91 22 4040 4040", rating: 4.4, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  
+  // MUMBAI - Accommodation
+  { name: "Taj Mahal Palace Hotel", type: "hotel", lat: 18.9217, lng: 72.8331, address: "Colaba, Mumbai", phone: "+91 22 6665 3366", rating: 4.9, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  { name: "Backpacker Panda Andheri", type: "hostel", lat: 19.1136, lng: 72.8697, address: "Andheri West, Mumbai", phone: "+91 22 6754 3210", rating: 4.3, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  { name: "Mumbai Homestay - Bandra", type: "homestay", lat: 19.0544, lng: 72.8406, address: "Bandra East, Mumbai", phone: "+91 98200 12345", rating: 4.5, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  { name: "The Leela Mumbai", type: "resort", lat: 19.0896, lng: 72.8656, address: "Andheri Kurla Road, Mumbai", phone: "+91 22 6691 1234", rating: 4.8, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  
+  // MUMBAI - Food & Dining
+  { name: "Leopold Cafe", type: "restaurant", lat: 18.9220, lng: 72.8310, address: "Colaba Causeway, Mumbai", phone: "+91 22 2282 8185", rating: 4.6, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  { name: "Cafe Mondegar", type: "cafe", lat: 18.9220, lng: 72.8316, address: "Colaba, Mumbai", phone: "+91 22 2202 0591", rating: 4.5, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  { name: "Mohammad Ali Road Food Street", type: "streetfood", lat: 18.9550, lng: 72.8310, address: "Mohammad Ali Road, Mumbai", phone: "+91 98201 23456", rating: 4.9, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  
+  // MUMBAI - Emergency Services
+  { name: "Lilavati Hospital", type: "hospital", lat: 19.0509, lng: 72.8296, address: "Bandra West, Mumbai", phone: "+91 22 2675 1000", rating: 4.9, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  { name: "Breach Candy Hospital Clinic", type: "clinic", lat: 18.9712, lng: 72.8055, address: "Breach Candy, Mumbai", phone: "+91 22 2367 1888", rating: 4.6, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  { name: "Colaba Police Station", type: "police", lat: 18.9067, lng: 72.8147, address: "Colaba, Mumbai", phone: "+91 22 2281 4444", rating: 4.1, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  { name: "MedPlus Pharmacy", type: "pharmacy", lat: 19.0596, lng: 72.8295, address: "Bandra West, Mumbai", phone: "+91 22 2640 5678", rating: 4.4, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  
+  // BANGALORE - Transportation Points
+  { name: "Kempegowda International Airport", type: "airport", lat: 13.1979, lng: 77.7068, address: "Devanahalli, Bangalore", phone: "+91 80 6678 2251", rating: 4.5, city: "Bangalore", state: "Karnataka", isOpen: true },
+  { name: "Bangalore City Railway Station", type: "railway", lat: 12.9767, lng: 77.5712, address: "Majestic, Bangalore", phone: "+91 139", rating: 4.2, city: "Bangalore", state: "Karnataka", isOpen: true },
+  { name: "Kempegowda Bus Station", type: "busstand", lat: 12.9770, lng: 77.5713, address: "Majestic, Bangalore", phone: "+91 80 2287 2377", rating: 4.0, city: "Bangalore", state: "Karnataka", isOpen: true },
+  { name: "Namma Yatri Auto Stand", type: "taxi", lat: 12.9716, lng: 77.5946, address: "MG Road, Bangalore", phone: "+91 80 4040 5050", rating: 4.3, city: "Bangalore", state: "Karnataka", isOpen: true },
+  
+  // BANGALORE - Accommodation
+  { name: "The Leela Palace Bangalore", type: "hotel", lat: 12.9333, lng: 77.6167, address: "HAL Airport Road, Bangalore", phone: "+91 80 2521 1234", rating: 4.8, city: "Bangalore", state: "Karnataka", isOpen: true },
+  { name: "Zostel Bangalore", type: "hostel", lat: 12.9716, lng: 77.6412, address: "Indiranagar, Bangalore", phone: "+91 80 6745 6789", rating: 4.4, city: "Bangalore", state: "Karnataka", isOpen: true },
+  { name: "Coorg Homestay Bangalore", type: "homestay", lat: 12.9352, lng: 77.6245, address: "Whitefield, Bangalore", phone: "+91 98450 12345", rating: 4.5, city: "Bangalore", state: "Karnataka", isOpen: true },
+  { name: "Taj West End Resort", type: "resort", lat: 12.9983, lng: 77.5968, address: "Race Course Road, Bangalore", phone: "+91 80 6660 5660", rating: 4.7, city: "Bangalore", state: "Karnataka", isOpen: true },
+  
+  // CHENNAI - Transportation Points
+  { name: "Chennai International Airport", type: "airport", lat: 12.9941, lng: 80.1709, address: "Meenambakkam, Chennai", phone: "+91 44 2234 0551", rating: 4.4, city: "Chennai", state: "Tamil Nadu", isOpen: true },
+  { name: "Chennai Central Railway Station", type: "railway", lat: 13.0827, lng: 80.2707, address: "Park Town, Chennai", phone: "+91 139", rating: 4.3, city: "Chennai", state: "Tamil Nadu", isOpen: true },
+  { name: "CMBT Bus Terminus", type: "busstand", lat: 13.0103, lng: 80.2082, address: "Koyambedu, Chennai", phone: "+91 44 2472 1835", rating: 4.1, city: "Chennai", state: "Tamil Nadu", isOpen: true },
+  { name: "FastTrack Taxi Service", type: "taxi", lat: 13.0827, lng: 80.2707, address: "Anna Salai, Chennai", phone: "+91 44 3030 4040", rating: 4.2, city: "Chennai", state: "Tamil Nadu", isOpen: true },
+  
+  // HYDERABAD - Finance & Shopping
+  { name: "ICICI Bank Banjara Hills", type: "bank", lat: 17.4126, lng: 78.4489, address: "Banjara Hills, Hyderabad", phone: "+91 40 2335 4567", rating: 4.4, city: "Hyderabad", state: "Telangana", isOpen: true },
+  { name: "Inorbit Mall", type: "mall", lat: 17.4399, lng: 78.3908, address: "HITEC City, Hyderabad", phone: "+91 40 6688 8888", rating: 4.5, city: "Hyderabad", state: "Telangana", isOpen: true },
+  
+  // KOLKATA - Tourist Attractions
+  { name: "Victoria Memorial", type: "monument", lat: 22.5448, lng: 88.3426, address: "Maidan, Kolkata", phone: "+91 33 2223 5142", rating: 4.7, city: "Kolkata", state: "West Bengal", isOpen: true },
+  { name: "Indian Museum", type: "museum", lat: 22.5582, lng: 88.3520, address: "Chowringhee, Kolkata", phone: "+91 33 2249 9902", rating: 4.5, city: "Kolkata", state: "West Bengal", isOpen: true },
+  
+  // FUEL STATIONS (keeping for compatibility)
+  { name: "Indian Oil - Delhi Ring Road", type: "petrol", lat: 28.5721, lng: 77.1850, address: "Ring Road, New Delhi", phone: "+91 11 2614 5555", rating: 4.2, city: "New Delhi", state: "Delhi", isOpen: true },
+  { name: "HP Petrol Pump - Ahmedabad", type: "petrol", lat: 23.0225, lng: 72.5714, address: "SG Highway, Ahmedabad", phone: "+91 79 2685 5555", rating: 4.1, city: "Ahmedabad", state: "Gujarat", isOpen: true },
+  { name: "Bharat Petroleum - Mumbai", type: "petrol", lat: 19.0760, lng: 72.8777, address: "Western Express Highway, Mumbai", phone: "+91 22 2496 5555", rating: 4.3, city: "Mumbai", state: "Maharashtra", isOpen: true },
+  { name: "Shell Petrol Pump Chennai", type: "petrol", lat: 13.0827, lng: 80.2707, address: "Anna Salai, Chennai", phone: "+91 44 2852 5555", rating: 4.4, city: "Chennai", state: "Tamil Nadu", isOpen: true },
+  { name: "Tata Power EV Station", type: "ev", lat: 28.4089, lng: 77.3178, address: "Sector 21, Faridabad", phone: "+91 129 428 5000", rating: 4.5, city: "Faridabad", state: "Haryana", isOpen: true },
+  { name: "Ather Grid Bandra", type: "ev", lat: 19.0596, lng: 72.8295, address: "Bandra Kurla Complex, Mumbai", phone: "+91 22 6262 0000", rating: 4.6, city: "Mumbai", state: "Maharashtra", isOpen: true },
 ];
 
 // Weather conditions for Indian regions
@@ -263,22 +353,93 @@ export const getTrafficColor = (level: string): string => {
   }
 };
 
+// Major toll roads and expressways in India
+const TOLL_ROUTES = [
+  { cities: ['Delhi', 'Mumbai', 'Ahmedabad', 'Surat', 'Vadodara'], highway: 'NH-48', ratePerKm: 2.5 },
+  { cities: ['Delhi', 'Jaipur', 'Ajmer'], highway: 'NH-48', ratePerKm: 2.3 },
+  { cities: ['Delhi', 'Agra', 'Lucknow'], highway: 'NH-44', ratePerKm: 2.0 },
+  { cities: ['Mumbai', 'Pune'], highway: 'Expressway', ratePerKm: 3.0 },
+  { cities: ['Delhi', 'Chandigarh', 'Amritsar'], highway: 'NH-44', ratePerKm: 2.2 },
+  { cities: ['Bangalore', 'Chennai'], highway: 'NH-48', ratePerKm: 2.0 },
+  { cities: ['Bangalore', 'Hyderabad'], highway: 'NH-44', ratePerKm: 2.1 },
+  { cities: ['Chennai', 'Bangalore', 'Mysore'], highway: 'NH-275', ratePerKm: 1.8 },
+  { cities: ['Kolkata', 'Asansol'], highway: 'NH-19', ratePerKm: 1.9 },
+  { cities: ['Hyderabad', 'Vijayawada'], highway: 'NH-65', ratePerKm: 2.0 },
+  { cities: ['Ahmedabad', 'Vadodara', 'Surat'], highway: 'NH-48', ratePerKm: 2.4 },
+  { cities: ['Pune', 'Solapur'], highway: 'NH-65', ratePerKm: 2.0 },
+  { cities: ['Gurgaon', 'Jaipur'], highway: 'NH-48', ratePerKm: 2.5 },
+  { cities: ['Noida', 'Agra'], highway: 'Expressway', ratePerKm: 3.2 },
+];
+
+// Calculate toll cost based on route cities and distance
+const calculateTollCost = (originCity: string, destCity: string, distance: number, routeType: 'fastest' | 'scenic' | 'economical'): number | null => {
+  // Economical routes specifically avoid tolls
+  if (routeType === 'economical') {
+    return null;
+  }
+
+  // Check if route is on a known toll corridor
+  const tollRoute = TOLL_ROUTES.find(route => {
+    const cities = route.cities.map(c => c.toLowerCase());
+    const origin = originCity.toLowerCase();
+    const dest = destCity.toLowerCase();
+    
+    return (cities.some(c => origin.includes(c)) && cities.some(c => dest.includes(c))) ||
+           (cities.some(c => c.includes(origin.split(',')[0])) && cities.some(c => c.includes(dest.split(',')[0])));
+  });
+
+  if (!tollRoute) {
+    // Check distance - long distance routes (>150km) on NHs likely have tolls
+    if (distance > 150 && routeType === 'fastest') {
+      return Math.round(distance * 1.5); // ₹1.5 per km average
+    }
+    // Short distance or scenic routes may not have tolls
+    return null;
+  }
+
+  // Calculate based on toll rate
+  const baseToll = Math.round(distance * tollRoute.ratePerKm);
+  
+  // Fastest routes use more toll roads
+  if (routeType === 'fastest') {
+    return baseToll;
+  }
+  
+  // Scenic routes use fewer toll roads (30-50% of fastest route)
+  if (routeType === 'scenic') {
+    return Math.round(baseToll * 0.4);
+  }
+
+  return null;
+};
+
 // Generate mock route options
-export const generateRouteOptions = (origin: IndianCity, destination: IndianCity): any[] => {
+export const generateRouteOptions = (origin: IndianCity, destination: IndianCity, vehicleType: string = "car"): any[] => {
   const directDistance = calculateDistance(origin.lat, origin.lng, destination.lat, destination.lng);
+  
+  const fastestDistance = directDistance * 1.2;
+  const scenicDistance = directDistance * 1.5;
+  const economicalDistance = directDistance * 1.35;
+
+  const fastestToll = calculateTollCost(origin.name, destination.name, fastestDistance, 'fastest');
+  const scenicToll = calculateTollCost(origin.name, destination.name, scenicDistance, 'scenic');
+  const economicalToll = calculateTollCost(origin.name, destination.name, economicalDistance, 'economical');
   
   return [
     {
       id: '1',
       name: 'Fastest Route via NH',
-      distance: directDistance * 1.2,
-      duration: estimateTravelTime(directDistance * 1.2, true),
-      fuelCost: calculateFuelCost(directDistance * 1.2),
-      tollCost: Math.round(directDistance * 0.8),
+      distance: fastestDistance,
+      duration: estimateTravelTime(fastestDistance, true),
+      fuelCost: calculateFuelCost(fastestDistance, vehicleType),
+      tollCost: fastestToll,
+      hasToll: fastestToll !== null,
       safetyScore: 8,
       trafficLevel: getTrafficLevel(),
       weatherCondition: 'Clear',
-      highlights: ['National Highway', 'Well-maintained roads', 'Regular patrol'],
+      highlights: fastestToll !== null 
+        ? ['National Highway', 'Well-maintained roads', 'Regular patrol', 'Toll roads']
+        : ['National Highway', 'Well-maintained roads', 'Regular patrol'],
       warnings: ['Heavy traffic expected near cities', 'Speed limit zones ahead'],
       waypoints: [
         { lat: origin.lat, lng: origin.lng, name: origin.name },
@@ -289,14 +450,17 @@ export const generateRouteOptions = (origin: IndianCity, destination: IndianCity
     {
       id: '2',
       name: 'Scenic Route',
-      distance: directDistance * 1.5,
-      duration: estimateTravelTime(directDistance * 1.5, false),
-      fuelCost: calculateFuelCost(directDistance * 1.5),
-      tollCost: Math.round(directDistance * 0.3),
+      distance: scenicDistance,
+      duration: estimateTravelTime(scenicDistance, false),
+      fuelCost: calculateFuelCost(scenicDistance, vehicleType),
+      tollCost: scenicToll,
+      hasToll: scenicToll !== null,
       safetyScore: 6,
       trafficLevel: 'low',
       weatherCondition: 'Partly Cloudy',
-      highlights: ['Beautiful countryside views', 'Local eateries', 'Less traffic'],
+      highlights: scenicToll !== null
+        ? ['Beautiful countryside views', 'Local eateries', 'Less traffic', 'Minimal tolls']
+        : ['Beautiful countryside views', 'Local eateries', 'Less traffic', 'No toll charges'],
       warnings: ['Road quality varies', 'Limited fuel stations'],
       waypoints: [
         { lat: origin.lat, lng: origin.lng, name: origin.name },
@@ -308,14 +472,15 @@ export const generateRouteOptions = (origin: IndianCity, destination: IndianCity
     {
       id: '3',
       name: 'Economical Route',
-      distance: directDistance * 1.35,
-      duration: estimateTravelTime(directDistance * 1.35, true),
-      fuelCost: calculateFuelCost(directDistance * 1.35),
-      tollCost: 0,
+      distance: economicalDistance,
+      duration: estimateTravelTime(economicalDistance, true),
+      fuelCost: calculateFuelCost(economicalDistance, vehicleType),
+      tollCost: economicalToll,
+      hasToll: false,
       safetyScore: 7,
       trafficLevel: 'moderate',
       weatherCondition: 'Clear',
-      highlights: ['No toll charges', 'State highways', 'Good road connectivity'],
+      highlights: ['No toll charges', 'State highways', 'Good road connectivity', 'Cost-effective'],
       warnings: ['Slightly longer duration', 'Mixed road conditions'],
       waypoints: [
         { lat: origin.lat, lng: origin.lng, name: origin.name },

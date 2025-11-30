@@ -8,6 +8,8 @@ import {
   Droplets, 
   Thermometer,
   AlertTriangle,
+  CloudDrizzle,
+  MapPin,
 } from "lucide-react";
 import type { WeatherData } from "@shared/schema";
 import { cn } from "@/lib/utils";
@@ -23,6 +25,9 @@ function getWeatherIcon(condition: string) {
   const lowerCondition = condition.toLowerCase();
   if (lowerCondition.includes("rain") || lowerCondition.includes("monsoon")) {
     return CloudRain;
+  }
+  if (lowerCondition.includes("shower") || lowerCondition.includes("drizzle")) {
+    return CloudDrizzle;
   }
   if (lowerCondition.includes("cloud")) {
     return Cloud;
@@ -51,67 +56,55 @@ export function WeatherWidget({
   }
 
   return (
-    <Card className={cn("overflow-visible", className)}>
-      <CardHeader className="pb-2">
-        <div className="flex items-center justify-between">
-          <CardTitle className="text-base">Weather - {cityName}</CardTitle>
-          {weather.isMonsoon && (
-            <Badge variant="secondary" className="text-xs">
-              <CloudRain className="h-3 w-3 mr-1" />
-              Monsoon
-            </Badge>
-          )}
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="flex items-center gap-4">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
-            <WeatherIcon className="h-8 w-8 text-primary" />
+    <Card className={cn("relative overflow-hidden border-0 shadow-xl", className)}>
+      {/* Background with gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-500/90 via-slate-600/90 to-slate-700/90 dark:from-slate-600/90 dark:via-slate-700/90 dark:to-slate-800/90" />
+      
+      {/* Backdrop blur effect */}
+      <div className="absolute inset-0 backdrop-blur-md bg-white/10 dark:bg-black/10" />
+      
+      {/* Content */}
+      <CardContent className="relative p-6">
+        <div className="flex flex-col items-center justify-center text-center space-y-2">
+          {/* Weather Icon */}
+          <div className="flex items-center justify-center">
+            <WeatherIcon className="h-12 w-12 text-white drop-shadow-lg" strokeWidth={1.5} />
           </div>
-          <div>
-            <p className="text-3xl font-bold">{weather.temperature}°C</p>
-            <p className="text-sm text-muted-foreground">{weather.condition}</p>
+          
+          {/* Temperature */}
+          <div className="text-5xl font-light text-white tracking-tight">
+            {weather.temperature}°
+          </div>
+          
+          {/* Location */}
+          <div className="flex items-center gap-1.5 text-white/90">
+            <MapPin className="h-3.5 w-3.5" />
+            <span className="text-sm font-medium">{cityName}</span>
+          </div>
+          
+          {/* Condition */}
+          <div className="text-base text-white/80 font-light">
+            {weather.condition}
           </div>
         </div>
+      </CardContent>
 
-        <div className="grid grid-cols-3 gap-4">
-          <div className="flex items-center gap-2">
-            <Droplets className="h-4 w-4 text-blue-500" />
-            <div>
-              <p className="text-xs text-muted-foreground">Humidity</p>
-              <p className="font-medium">{weather.humidity}%</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <Wind className="h-4 w-4 text-gray-500" />
-            <div>
-              <p className="text-xs text-muted-foreground">Wind</p>
-              <p className="font-medium">{weather.windSpeed} km/h</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <Thermometer className="h-4 w-4 text-orange-500" />
-            <div>
-              <p className="text-xs text-muted-foreground">Feels Like</p>
-              <p className="font-medium">{weather.temperature + 2}°C</p>
-            </div>
-          </div>
-        </div>
-
-        {weather.alerts.length > 0 && (
-          <div className="space-y-2">
+      {/* Alerts at the bottom if present */}
+      {weather.alerts.length > 0 && (
+        <div className="relative px-3 pb-3">
+          <div className="space-y-1.5">
             {weather.alerts.map((alert, i) => (
               <div
                 key={i}
-                className="flex items-center gap-2 p-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-400"
+                className="flex items-center gap-2 p-1.5 rounded-lg bg-amber-500/20 backdrop-blur-sm text-amber-100 border border-amber-400/30"
               >
-                <AlertTriangle className="h-4 w-4 shrink-0" />
+                <AlertTriangle className="h-3 w-3 shrink-0" />
                 <p className="text-xs">{alert}</p>
               </div>
             ))}
           </div>
-        )}
-      </CardContent>
+        </div>
+      )}
     </Card>
   );
 }

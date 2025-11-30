@@ -9,9 +9,10 @@ import { SidebarProvider, SidebarTrigger, SidebarInset } from "@/components/ui/s
 import { AppSidebar } from "@/components/app-sidebar";
 import Dashboard from "@/pages/dashboard";
 import RoutePlanner from "@/pages/route-planner";
-import Analytics from "@/pages/analytics";
+import TripPlanner from "@/pages/trip-planner";
 import Essentials from "@/pages/essentials";
 import Emergency from "@/pages/emergency";
+import News from "@/pages/news";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -19,9 +20,10 @@ function Router() {
     <Switch>
       <Route path="/" component={Dashboard} />
       <Route path="/planner" component={RoutePlanner} />
-      <Route path="/analytics" component={Analytics} />
+      <Route path="/trip-planner" component={TripPlanner} />
       <Route path="/essentials" component={Essentials} />
       <Route path="/emergency" component={Emergency} />
+      <Route path="/news" component={News} />
       <Route component={NotFound} />
     </Switch>
   );

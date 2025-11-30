@@ -1,8 +1,17 @@
-import OpenAI from "openai";
+import { GoogleGenerativeAI } from "@google/generative-ai";
 
-// the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
+// Using Google Gemini AI for intelligent responses
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || "AIzaSyDiQMYby9u549HpU6D-1l-FmrUi_DglFTw";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+// Lazy initialization of Gemini client
+let genAI: GoogleGenerativeAI | null = null;
+
+function getGeminiClient() {
+  if (!genAI) {
+    genAI = new GoogleGenerativeAI(GEMINI_API_KEY);
+  }
+  return genAI;
+}
 
 interface RouteAnalysisInput {
   origin: {
@@ -49,24 +58,37 @@ Please provide a JSON response with the following structure:
 }`;
 
   try {
-    const response = await openai.chat.completions.create({
-      model: "gpt-5",
-      messages: [
-        {
-          role: "system",
-          content: "You are an expert route analyst for Indian highways and roads. You provide practical, safety-focused advice for travelers in India. Always respond in valid JSON format."
-        },
-        {
-          role: "user",
-          content: prompt
-        }
-      ],
-      response_format: { type: "json_object" },
-      max_completion_tokens: 1024,
-    });
+    const client = getGeminiClient();
+    const model = client.getGenerativeModel({ model: "gemini-pro" });
 
-    const result = JSON.parse(response.choices[0].message.content || "{}");
-    return result;
+    const fullPrompt = prompt + "\n\nIMPORTANT: Respond ONLY with valid JSON, no additional text.";
+    const result = await model.generateContent(fullPrompt);
+    const response = await result.response;
+    const text = response.text();
+    
+    // Extract JSON from response
+    const jsonMatch = text.match(/\{[\s\S]*\}/);
+    if (jsonMatch) {
+      const parsed = JSON.parse(jsonMatch[0]);
+      return parsed;
+    }
+    
+    // Fallback if JSON parsing fails
+    return {
+      overallRecommendation: `Plan your journey from ${input.origin.name} to ${input.destination.name} (${input.distance.toFixed(1)} km) during daylight hours. Check road conditions and fuel availability before departure.`,
+      weatherAdvisory: null,
+      safetyTips: [
+        "Take regular breaks every 2-3 hours",
+        "Keep emergency contact numbers handy",
+        "Check your vehicle before starting the journey",
+        "Avoid driving during late night hours",
+        "Keep water and snacks for the journey"
+      ],
+      trafficLevel: "moderate",
+      estimatedFuelSavings: 0,
+      bestTimeToTravel: "Early morning (6 AM - 9 AM) for lighter traffic",
+      alternateRoutesSuggestion: "Consider state highways for a more scenic route with less toll charges"
+    };
   } catch (error) {
     console.error("OpenAI API error:", error);
     // Return fallback response
@@ -90,23 +112,74 @@ Please provide a JSON response with the following structure:
 
 export async function getWeatherRecommendation(cityName: string, condition: string) {
   try {
-    const response = await openai.chat.completions.create({
-      model: "gpt-5",
-      messages: [
-        {
-          role: "system",
-          content: "You are a weather advisor for Indian drivers. Provide brief, practical advice."
-        },
-        {
-          role: "user",
-          content: `Current weather in ${cityName}: ${condition}. Provide a one-sentence driving tip for these conditions.`
-        }
-      ],
-      max_completion_tokens: 100,
-    });
+    const client = getGeminiClient();
+    const model = client.getGenerativeModel({ model: "gemini-pro" });
 
-    return response.choices[0].message.content || "Drive safely and stay alert.";
+    const prompt = `You are a weather advisor for Indian drivers. Current weather in ${cityName}: ${condition}. Provide a one-sentence driving tip for these conditions.`;
+    
+    const result = await model.generateContent(prompt);
+    const response = await result.response;
+    return response.text() || "Drive safely and stay alert.";
   } catch (error) {
     return "Check weather conditions and drive safely.";
   }
 }
+
+export async function handleVoiceQuery(query: string, language: string = 'en') {
+  console.log("handleVoiceQuery called with:", { query, language });
+  
+  try {
+    const client = getGeminiClient();
+    const model = client.getGenerativeModel({ model: "gemini-pro" });
+
+    const systemContext = `You are a helpful voice assistant for IndiaInfoHub, a smart route planning application for Indian travelers.
+
+Your capabilities include:
+- Providing route and navigation information across India
+- Finding petrol pumps, hospitals, restaurants, and essential services
+- Giving traffic and weather updates
+- Offering travel tips specific to Indian roads and cities
+- Answering questions about Indian destinations, highways, and travel
+- Providing information in ${language === 'en' ? 'English' : 'the user\'s language'}
+
+Keep responses:
+- Conversational and friendly
+- Concise (2-3 sentences maximum)
+- Natural for voice interaction
+- Practical and actionable for travelers
+- Specific to India when relevant
+
+User Query: ${query}
+
+Provide a helpful, conversational response:`;
+
+    console.log("Making Gemini API call...");
+    const result = await model.generateContent(systemContext);
+    const response = await result.response;
+    const text = response.text();
+    
+    console.log("Gemini response received:", text);
+    return text || "I'm here to help with your travel needs across India. How can I assist you?";
+  } catch (error: any) {
+    console.error("Gemini Voice Query error:", error?.message || error);
+    
+    // Provide intelligent fallback based on query
+    const lowerQuery = query.toLowerCase();
+    
+    if (lowerQuery.includes("route") || lowerQuery.includes("navigate") || lowerQuery.includes("plan")) {
+      return "I can help you plan routes! Use the Route Planner to find the best path between any two cities in India with AI-powered recommendations.";
+    }
+    if (lowerQuery.includes("petrol") || lowerQuery.includes("fuel")) {
+      return "I can find petrol pumps near you. Just say 'find petrol pump' and I'll show you the nearest options.";
+    }
+    if (lowerQuery.includes("hospital") || lowerQuery.includes("emergency")) {
+      return "For medical emergencies, I can locate nearby hospitals. Say 'find hospital' for immediate assistance.";
+    }
+    if (lowerQuery.includes("food") || lowerQuery.includes("restaurant")) {
+      return "Looking for food? I can help you find restaurants and dhabas along your route.";
+    }
+    
+    return "I'm your IndiaInfoHub assistant. I can help you plan routes, find petrol pumps, hospitals, restaurants, and provide travel guidance across India. What would you like to know?";
+  }
+}
+

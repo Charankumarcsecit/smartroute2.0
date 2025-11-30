@@ -21,8 +21,10 @@ export async function setupVite(server: Server, app: Express) {
     customLogger: {
       ...viteLogger,
       error: (msg, options) => {
+        console.error("VITE ERROR:", msg);
         viteLogger.error(msg, options);
-        process.exit(1);
+        // Don't exit on every error, let the server continue
+        // process.exit(1);
       },
     },
     server: serverOptions,

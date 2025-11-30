@@ -20,6 +20,7 @@ interface RouteCardProps {
   isSelected?: boolean;
   isBest?: boolean;
   onSelect?: () => void;
+  onNavigate?: (route: RouteOption) => void;
   compact?: boolean;
 }
 
@@ -28,6 +29,7 @@ export function RouteCard({
   isSelected = false, 
   isBest = false,
   onSelect,
+  onNavigate,
   compact = false,
 }: RouteCardProps) {
   const safetyColor = route.safetyScore >= 8 
@@ -61,11 +63,27 @@ export function RouteCard({
               <div className="flex items-center gap-4 mt-1 text-sm text-muted-foreground">
                 <span>{formatDistance(route.distance)}</span>
                 <span>{formatDuration(route.duration)}</span>
-                <span>{formatINR(route.fuelCost + route.tollCost)}</span>
+                <span>{formatINR(route.fuelCost + (route.tollCost || 0))}</span>
               </div>
             </div>
-            <div className={cn("text-lg font-bold", safetyColor)}>
-              {route.safetyScore}/10
+            <div className="flex items-center gap-2">
+              {onNavigate && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onNavigate(route);
+                  }}
+                  className="shrink-0"
+                  title="Navigate with this route"
+                >
+                  <Navigation className="h-4 w-4" />
+                </Button>
+              )}
+              <div className={cn("text-lg font-bold", safetyColor)}>
+                {route.safetyScore}/10
+              </div>
             </div>
           </div>
         </CardContent>
@@ -135,13 +153,15 @@ export function RouteCard({
               <p className="font-medium">{formatINR(route.fuelCost)}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <IndianRupee className="h-4 w-4 text-muted-foreground" />
-            <div>
-              <p className="text-xs text-muted-foreground">Toll Cost</p>
-              <p className="font-medium">{formatINR(route.tollCost)}</p>
+          {route.tollCost !== null && route.tollCost !== undefined && route.tollCost > 0 && (
+            <div className="flex items-center gap-2">
+              <IndianRupee className="h-4 w-4 text-muted-foreground" />
+              <div>
+                <p className="text-xs text-muted-foreground">Toll Cost</p>
+                <p className="font-medium">{formatINR(route.tollCost)}</p>
+              </div>
             </div>
-          </div>
+          )}
         </div>
 
         {route.highlights.length > 0 && (
@@ -179,13 +199,33 @@ export function RouteCard({
         )}
 
         <div className="flex items-center justify-between pt-2">
-          <p className="text-lg font-bold">
-            Total: {formatINR(route.fuelCost + route.tollCost)}
-          </p>
-          <Button onClick={onSelect} data-testid={`button-select-route-${route.id}`}>
-            Select Route
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
+          <div>
+            <p className="text-lg font-bold">
+              Total: {formatINR(route.fuelCost + (route.tollCost || 0))}
+            </p>
+            {(route.tollCost === null || route.tollCost === 0) && (
+              <p className="text-xs text-green-600 dark:text-green-400 mt-1">
+                ✓ No toll charges on this route
+              </p>
+            )}
+          </div>
+          <div className="flex gap-2">
+            {onNavigate && (
+              <Button 
+                variant="outline" 
+                onClick={() => onNavigate(route)}
+                className="gap-2"
+                data-testid={`button-navigate-route-${route.id}`}
+              >
+                <Navigation className="h-4 w-4" />
+                Navigate
+              </Button>
+            )}
+            <Button onClick={onSelect} data-testid={`button-select-route-${route.id}`}>
+              Select Route
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </div>
         </div>
       </CardContent>
     </Card>

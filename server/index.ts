@@ -3,6 +3,19 @@ import { registerRoutes } from "./routes";
 import { serveStatic } from "./static";
 import { createServer } from "http";
 import { seedDatabase } from "./seed";
+import dotenv from "dotenv";
+
+// Load environment variables
+dotenv.config();
+
+// Handle unhandled promise rejections
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('Unhandled Rejection at:', promise, 'reason:', reason);
+});
+
+process.on('uncaughtException', (error) => {
+  console.error('Uncaught Exception:', error);
+});
 
 const app = express();
 const httpServer = createServer(app);
@@ -62,20 +75,20 @@ app.use((req, res, next) => {
 
 (async () => {
   // Seed database with initial data
-  try {
-    await seedDatabase();
-  } catch (error) {
-    console.error("Database seeding failed:", error);
-  }
-  
+  // try {
+  //   await seedDatabase();
+  // } catch (error) {
+  //   console.error("Database seeding failed:", error);
+  // }
+
   await registerRoutes(httpServer, app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
 
+    console.error("Error handler caught:", err);
     res.status(status).json({ message });
-    throw err;
   });
 
   // importantly only setup vite in development and after
@@ -84,8 +97,14 @@ app.use((req, res, next) => {
   if (process.env.NODE_ENV === "production") {
     serveStatic(app);
   } else {
-    const { setupVite } = await import("./vite");
-    await setupVite(httpServer, app);
+    try {
+      const { setupVite } = await import("./vite");
+      await setupVite(httpServer, app);
+      log("Vite setup completed successfully");
+    } catch (error) {
+      console.error("Failed to setup Vite:", error);
+      throw error;
+    }
   }
 
   // ALWAYS serve the app on the port specified in the environment variable PORT
@@ -93,14 +112,21 @@ app.use((req, res, next) => {
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
   const port = parseInt(process.env.PORT || "5000", 10);
-  httpServer.listen(
-    {
-      port,
-      host: "0.0.0.0",
-      reusePort: true,
-    },
-    () => {
+  
+  return new Promise<void>((resolve, reject) => {
+    httpServer.on('error', (error) => {
+      console.error("Server error:", error);
+      reject(error);
+    });
+
+    httpServer.listen(port, "127.0.0.1", () => {
       log(`serving on port ${port}`);
-    },
-  );
-})();
+      console.log(`Server is now listening on http://127.0.0.1:${port}`);
+      // Don't resolve - keep the promise pending to keep the server running
+    });
+  });
+})().catch((error: any) => {
+  console.error("Fatal server error:", error);
+  console.error(error.stack);
+  process.exit(1);
+});
