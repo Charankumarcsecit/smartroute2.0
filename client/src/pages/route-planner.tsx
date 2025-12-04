@@ -103,12 +103,27 @@ export default function RoutePlanner() {
     },
     onSuccess: (data) => {
       setAiAnalysis(data);
+      
+      // Use the routes from the backend (Google Maps data)
+      const backendRoutes: RouteOption[] = [];
+      
       if (data.bestRoute) {
+        backendRoutes.push(data.bestRoute);
         setSelectedRoute(data.bestRoute);
       }
+      
+      if (data.alternateRoutes && data.alternateRoutes.length > 0) {
+        backendRoutes.push(...data.alternateRoutes);
+      }
+      
+      // Update route options with real Google Maps data
+      if (backendRoutes.length > 0) {
+        setRouteOptions(backendRoutes);
+      }
+      
       toast({
         title: "Route Analysis Complete",
-        description: "AI has analyzed your route options.",
+        description: "AI has analyzed your route options with real-time data.",
       });
     },
     onError: (error) => {
@@ -140,9 +155,10 @@ export default function RoutePlanner() {
       return;
     }
 
-    const options = generateRouteOptions(origin, destination, vehicleType);
-    setRouteOptions(options);
-    setSelectedRoute(options[0]);
+    // Clear previous routes while loading
+    setRouteOptions([]);
+    setSelectedRoute(null);
+    setAiAnalysis(null);
     
     // Save to recent searches
     const recentSearch = {
@@ -158,6 +174,7 @@ export default function RoutePlanner() {
     const updatedRecents = [recentSearch, ...existingRecents].slice(0, 10); // Keep only last 10
     localStorage.setItem('recentSearches', JSON.stringify(updatedRecents));
     
+    // Fetch real routes from Google Maps API via backend
     analyzeRouteMutation.mutate({ origin, destination, vehicleType });
   };
 

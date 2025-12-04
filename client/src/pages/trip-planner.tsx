@@ -139,7 +139,9 @@ export default function TripPlanner() {
     setIsPlanning(true);
 
     try {
-      const days = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
+      // Calculate days - minimum 1 day, add 1 to include both start and end date
+      const daysDiff = Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
+      const days = daysDiff === 0 ? 1 : daysDiff + 1;
       
       const response = await fetch("/api/trip/plan", {
         method: "POST",
